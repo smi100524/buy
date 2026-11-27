@@ -9281,7 +9281,11 @@ function renderMonthlyBoard(){
     el.innerHTML = '<table class="tbl"><thead><tr><th>日期</th><th class="num">就餐人次</th><th class="num">当日人均(元)</th><th class="num">预测人均(元)</th><th class="num">差额(实际-预测)</th><th class="center">预警</th></tr></thead><tbody>'+
       gRows.map(function(r){
         var din = diningFor(r.ds, r.g);
-        var peopleTxt = din ? (din.total+' <span style="font-size:11px;color:var(--primary)">看板</span>') : r.people;
+        var peopleTxt = r.people;
+        if(din){
+          var peopleSource = Number(din.total)!==Number(r.people) ? '对账' : '看板';
+          peopleTxt += ' <span style="font-size:11px;color:var(--primary)">'+peopleSource+'</span>';
+        }
         var diff = (r.act!=null && r.pred!=null) ? r2(r.act - r.pred) : null;
         var wk = r.over ? '<span class="tag" style="background:var(--danger-light);color:var(--danger);font-weight:600">⚠️ 超预警</span>' : '<span class="tag tag-empty">正常</span>';
         return '<tr><td>'+r.ds+'</td><td class="num">'+peopleTxt+'</td><td class="num" style="font-weight:600">'+(r.act!=null?'¥'+money(r.act):'—')+'</td><td class="num">'+(r.pred!=null?'¥'+money(r.pred):'—')+'</td><td class="num">'+(diff!=null?fmtDiff(diff,''):'—')+'</td><td class="center">'+wk+'</td></tr>';
