@@ -9250,10 +9250,10 @@ function renderMonthlyBoard(){
     if(overZDay) overZ++;
     if(overYDay) overY++;
     if(sz.total>0 || sz.people>0){
-      rows.push({ds:ds, g:'职员', people:sz.people, act:sz.people>0?sz.perCapita:null, pred:sz.people>0?pz:null, over:overZDay});
+      rows.push({ds:ds, g:'职员', people:sz.people, act:sz.people>0?sz.perCapita:null, pred:sz.people>0?pz:null, over:overZDay, reconciled:sz.recs.some(function(r){ return String(r.id||'').indexOf('reconcile_')===0; })});
     }
     if(sy.total>0 || sy.people>0){
-      rows.push({ds:ds, g:'员工', people:sy.people, act:sy.people>0?sy.perCapita:null, pred:sy.people>0?py2:null, over:overYDay});
+      rows.push({ds:ds, g:'员工', people:sy.people, act:sy.people>0?sy.perCapita:null, pred:sy.people>0?py2:null, over:overYDay, reconciled:sy.recs.some(function(r){ return String(r.id||'').indexOf('reconcile_')===0; })});
     }
   }
 
@@ -9283,9 +9283,10 @@ function renderMonthlyBoard(){
       gRows.map(function(r){
         var din = diningFor(r.ds, r.g);
         var peopleTxt = r.people;
-        if(din){
-          var peopleSource = Number(din.total)!==Number(r.people) ? '对账' : '看板';
-          peopleTxt += ' <span style="font-size:11px;color:var(--primary)">'+peopleSource+'</span>';
+        if(r.reconciled){
+          peopleTxt += ' <span style="font-size:11px;color:#15803d;font-weight:600;white-space:nowrap">✓ 已核对</span>';
+        } else if(din){
+          peopleTxt += ' <span style="font-size:11px;color:var(--primary)">看板</span>';
         }
         var diff = (r.act!=null && r.pred!=null) ? r2(r.act - r.pred) : null;
         var wk = r.over ? '<span class="tag" style="background:var(--danger-light);color:var(--danger);font-weight:600">⚠️ 超预警</span>' : '<span class="tag tag-empty">正常</span>';
