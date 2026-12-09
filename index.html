@@ -9283,6 +9283,9 @@ function renderMonthlyBoard(){
       gRows.map(function(r){
         var din = diningFor(r.ds, r.g);
         var peopleTxt = r.people;
+        if(!r.reconciled && din){
+          peopleTxt += ' <span style="font-size:11px;color:var(--primary)">看板</span>';
+        }
         var actText = r.act!=null ? '¥'+money(r.act) : '—';
         if(r.act!=null && r.reconciled){
           actText += ' <span style="font-size:11px;color:#15803d;font-weight:600;white-space:nowrap">✓ 已核对</span>';
