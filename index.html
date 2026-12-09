@@ -9283,14 +9283,9 @@ function renderMonthlyBoard(){
       gRows.map(function(r){
         var din = diningFor(r.ds, r.g);
         var peopleTxt = r.people;
-        if(!r.reconciled && din){
-          peopleTxt += ' <span style="font-size:11px;color:var(--primary)">看板</span>';
-        }
         var actText = r.act!=null ? '¥'+money(r.act) : '—';
         if(r.act!=null && r.reconciled){
           actText += ' <span style="font-size:11px;color:#15803d;font-weight:600;white-space:nowrap">✓ 已核对</span>';
-        } else if(r.act!=null && din){
-          actText += ' <span style="font-size:11px;color:var(--primary)">看板</span>';
         }
         var diff = (r.act!=null && r.pred!=null) ? r2(r.act - r.pred) : null;
         var wk = r.over ? '<span class="tag" style="background:var(--danger-light);color:var(--danger);font-weight:600">⚠️ 超预警</span>' : '<span class="tag tag-empty">正常</span>';
