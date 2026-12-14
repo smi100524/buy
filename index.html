@@ -10165,8 +10165,8 @@ function renderDining(){
     var e = (dd.days[date]||{}).员工 || null;
     var z = (dd.days[date]||{}).职员 || null;
     html += '<tr><td>'+date+'</td>'+
-      '<td class="num">'+(e?e.lunch:'—')+'</td><td class="num">'+(e?e.dinner:'—')+'</td><td class="num" style="font-weight:600">'+(e?e.total:'—')+'</td>'+
-      '<td class="num">'+(z?z.lunch:'—')+'</td><td class="num">'+(z?z.dinner:'—')+'</td><td class="num" style="font-weight:600">'+(z?z.total:'—')+'</td></tr>';
+      '<td class="num">'+(e&&e.lunch!=null?e.lunch:'—')+'</td><td class="num">'+(e&&e.dinner!=null?e.dinner:'—')+'</td><td class="num" style="font-weight:600">'+(e&&e.total!=null?e.total:'—')+'</td>'+
+      '<td class="num">'+(z&&z.lunch!=null?z.lunch:'—')+'</td><td class="num">'+(z&&z.dinner!=null?z.dinner:'—')+'</td><td class="num" style="font-weight:600">'+(z&&z.total!=null?z.total:'—')+'</td></tr>';
   });
   html += '</tbody></table></div>';
   var tbl = document.getElementById('dining-table');
